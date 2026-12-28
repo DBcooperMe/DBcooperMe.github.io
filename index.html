@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prateek’s portfolio</title>
+<meta name="claude:search" content="The portfolio of Prateek, who made Burrowbook, a notes app for Mac, PC and Android where every note grows into a plant. The app runs live on the page. A website set in an original school of magic that visitors change by drawing. Draw a circle, triangle, spiral or star with the mouse or a finger and the 3D world answers with dawn, frost, storms or a castle that comes apart. Scrolling flies a camera across a lake, through a flying library and into glass worlds that hold each project. Includes a small dragon game. Also: fantasy portfolio, gesture spell site.">
+<meta name="description" content="Prateek builds apps and websites. Draw a circle to wake the castle, cast spells and step inside the projects.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<!-- Opening: the visitor wakes the castle -->
+<div id="gate" hidden>
+  <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78"/><circle class="run" cx="100" cy="100" r="78" pathLength="100"/></svg>
+  <h2>Draw a circle to wake the castle</h2>
+  <p>Hold and draw with your mouse or finger.</p>
+  <button id="skip" class="btn ghost" type="button">Skip</button>
+</div>
+
+<header id="bar">
+  <a class="mark" href="#top">Prateek</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#journey" hidden>Journey</a>
+    <a href="#game">Game</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<div id="candle" aria-hidden="true"><i></i><b></b></div>
+
+<main>
+<!-- Act one: the lake and the castle -->
+<section id="top" class="act">
+  <div class="stage">
+    <div class="beat hero" data-beat="-1,-.5,.1,.24">
+      <h1 id="name" aria-label="Prateek">Prateek</h1>
+      <p>Web developer and designer. I build websites and apps that move, react and feel a little bit enchanted.</p>
+      <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#game">Play the game</a></p>
+    </div>
+    <p class="beat line" data-beat=".3,.38,.5,.58">The lanterns know the way. Follow them across the water.</p>
+    <p class="beat line" data-beat=".62,.7,.82,.9">The star tower is awake tonight, and its doors are open.</p>
+    <p class="cue beat" data-beat="-1,-.5,.03,.1">Scroll to cross the lake<span class="mouse">, or hold and draw a triangle</span><span class="touch">, or tap Spells</span></p>
+  </div>
+</section>
+
+<!-- Act two: the flying library -->
+<section id="about" class="act">
+  <div class="stage">
+    <article class="beat letter" data-beat=".07,.17,.4,.5">
+      <h2>About me</h2>
+      <p>Dear visitor,</p>
+      <p>Thank you for crossing the lake. I am a web developer who cares about the small things: how a button feels, how a page loads, how a story unfolds as you scroll.</p>
+      <p>I take an idea from a rough sketch to a finished website, and I stay until it works on every screen.</p>
+      <p class="sign">Prateek</p>
+      <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 3c9-3 14 5 21 7s13 8 12 17 6 14 2 22-10 9-15 16-12 12-20 10-17 3-24-4-6-13-11-20-2-15 2-22 4-13 12-17S32 6 40 3Z" fill="#8e1b25"/><circle cx="40" cy="40" r="23" fill="#a92a33"/><path d="m40 20 5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1Z" fill="#5a0f17"/></svg>
+    </article>
+    <article class="beat letter right" data-beat=".5,.6,.8,.9">
+      <h2>What I bring</h2>
+      <ul>
+        <li><b>Websites</b> Fast, responsive pages for people, shops and small teams.</li>
+        <li><b>Motion</b> Scroll stories, 3D scenes and details that react to touch.</li>
+        <li><b>Design</b> Layout, colour and type, planned before the first line of code.</li>
+        <li><b>Care</b> Clean code, clear messages and fixes after launch.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Potions: skills -->
+<section id="skills">
+  <div class="wrap brewery">
+    <div class="brew">
+      <h2>Potions I have mastered</h2>
+      <p>Pick a bottle and pour it into the cauldron.</p>
+      <div id="recipe" aria-live="polite"></div>
+      <svg id="pot" viewBox="0 0 420 330" role="img" aria-label="A bubbling cauldron over a fire">
+        <defs>
+          <linearGradient id="iron" x1="0" x2="1"><stop offset="0" stop-color="#3a4a46"/><stop offset=".35" stop-color="#1b2624"/><stop offset="1" stop-color="#070d0c"/></linearGradient>
+          <clipPath id="brewclip"><path d="M0-60H420V88H352C352 112 288 130 210 130S68 112 68 88H0Z"/></clipPath>
+        </defs>
+        <ellipse cx="210" cy="312" rx="180" ry="14" fill="#04120e"/>
+        <g class="fire"><path d="M120 312c-16-26 8-34 4-62 24 16 22 38 34 34s2-34 20-54c4 26 22 34 18 56 12-2 12-20 10-34 22 16 22 34 34 32s4-28 14-42c4 24 34 40 18 70Z" fill="#e2582a"/><path d="M146 312c-8-16 8-20 8-38 14 10 12 24 22 22s4-20 14-30c4 16 16 20 14 34 10-2 10-12 10-20 14 10 12 18 20 18s6-10 10-18c6 14 14 20 6 32Z" fill="#ffc15a"/></g>
+        <path d="M108 262 92 314h18l16-40ZM312 262l16 52h-18l-16-40Z" fill="#0a1311"/>
+        <path d="M58 88c-26 44-24 132 44 176 58 32 158 32 216 0 68-44 70-132 44-176Z" fill="url(#iron)"/>
+        <path d="M80 130c-14 40-8 90 34 120" fill="none" stroke="#6d8a82" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="210" cy="88" rx="164" ry="40" fill="#22302d"/><ellipse cx="210" cy="88" rx="144" ry="31" fill="#050b0a"/>
+        <ellipse id="liquid" cx="210" cy="92" rx="138" ry="26"/>
+        <g id="bubbles" clip-path="url(#brewclip)"></g>
+        <path d="M50 118c-30 4-32 48-4 56M370 118c30 4 32 48 4 56" fill="none" stroke="#2c3a37" stroke-width="9"/>
+      </svg>
+    </div>
+    <div id="shelves"></div>
+  </div>
+</section>
+
+<!-- Glass worlds: projects -->
+<section id="work">
+  <div class="stage">
+    <div class="world intro on">
+      <h2>Four small worlds</h2>
+      <p>Each glass globe holds one project.<span class="fly"> Keep scrolling to fly between them, and step inside any you like.</span></p>
+      <p class="note">Burrowbook is real. The other three are samples, until more projects move in.</p>
+    </div>
+    <div id="worlds"></div>
+    <div id="within" hidden>
+      <h3 id="wName"></h3>
+      <p id="wText"></p>
+      <p id="wTags"></p>
+      <div id="wPics"></div>
+      <div id="wGet"></div>
+      <button id="wOut" class="btn" type="button">Step out</button>
+    </div>
+  </div>
+</section>
+
+<!-- Star chart: journey -->
+<section id="journey" hidden>
+  <div class="map">
+    <div class="sheet">
+      <h2>My journey, drawn as a constellation</h2>
+      <p class="sub">Every star is a place I learned something. Follow the comet.</p>
+      <div id="stops"></div>
+      <svg id="chart" aria-hidden="true"></svg>
+    </div>
+    <i class="flap l" aria-hidden="true"></i><i class="flap r" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- Game -->
+<section id="game">
+  <div class="wrap">
+    <div class="ghead">
+      <h2>Ember and the falling stars</h2>
+      <p>Ember is a small dragon with a big appetite for starlight. Move your mouse or finger to fly, catch stars and comets, and stay out of the storm clouds. You have 45 seconds.</p>
+    </div>
+    <div id="pitch">
+      <div id="hud">
+        <span>Points <b id="gScore">0</b></span>
+        <span>Time <b id="gTime">45</b></span>
+        <span>Lives <b id="gLives" aria-label="3 lives"></b></span>
+        <span>Best <b id="gBest">0</b></span>
+        <button id="gSound" type="button" aria-pressed="true">Sound on</button>
+      </div>
+      <div class="field">
+        <canvas id="play" tabindex="0" aria-label="Dragon flying game. Use the mouse, a finger or the arrow keys to fly."></canvas>
+        <div id="cover">
+          <h3 id="gTitle">Ready to fly?</h3>
+          <p id="gText">A star is 2 points, a comet is 10, and a storm cloud costs a life.</p>
+          <button id="gStart" class="btn" type="button">Start flying</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Paper birds: contact -->
+<section id="contact">
+  <div class="post">
+    <h2>Send me a paper bird</h2>
+    <p>Have a project, a job or a wild idea? Fold it into a letter and I will write back.</p>
+    <p class="mail" id="mail">db.cooper.me00@gmail.com</p>
+    <p class="acts"><button id="copy" class="btn" type="button">Copy my email</button></p>
+    <p id="mystars" hidden></p>
+    <p class="links"><a href="https://github.com/DBcooperMe">GitHub</a><a href="https://www.instagram.com/db_cooper.me/">Instagram</a></p>
+  </div>
+  <footer>
+    <p>An original school of magic, drawn entirely in code. <a href="#top">Back to the lake</a></p>
+  </footer>
+</section>
+</main>
+
+<!-- Spellbook -->
+<div id="pad" hidden></div>
+<button id="wand" type="button" aria-expanded="false" aria-controls="book"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 20 12" stroke="#8a5632" stroke-width="4.5" stroke-linecap="round"/><path d="M17 15l3-3" stroke="#f3dc9a" stroke-width="4.5" stroke-linecap="round"/><path d="m24 2 1.7 4.3L30 8l-4.3 1.7L24 14l-1.7-4.3L18 8l4.3-1.7Z" fill="#ffcf87"/></svg><span>Spells <b id="count">0 of 6</b></span></button>
+<aside id="book" hidden aria-label="Spellbook">
+  <div class="top"><h2>Spellbook</h2><button id="hush" type="button" aria-pressed="true">Sound on</button><button id="shut" type="button">Close</button></div>
+  <p>Draw a shape anywhere on the screen in one stroke, or tap one here.</p>
+  <div id="runes"></div>
+</aside>
+<div id="tryout" hidden role="dialog" aria-label="Burrowbook, live"><p>Burrowbook, live. Nothing you write in this preview is saved.</p><button id="tryX" class="btn" type="button">Close</button></div>
+<div id="big" hidden role="dialog" aria-label="Screenshot"><img alt=""><button id="bigX" class="btn" type="button">Close</button></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="burrow.js"></script>
+<script src="scene.js"></script>
+<script src="runes.js"></script>
+<script src="spells.js"></script>
+<script src="page.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
